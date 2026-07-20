@@ -2,6 +2,7 @@ import { TabsProvider } from "./context/TabsContext";
 import { Header } from "./components/layout/Header";
 import { TabNav } from "./components/layout/TabNav";
 import { TabPanel } from "./components/layout/TabPanel";
+import { IdeaList } from "./components/ideas/IdeaList";
 
 function App() {
   return (
@@ -9,7 +10,7 @@ function App() {
       <Header />
       <TabNav />
       <TabPanel id="phase-1">
-        <p>Phase 1 content coming soon.</p>
+        <IdeaList />
       </TabPanel>
       <TabPanel id="phase-2">
         <p>Phase 2 content coming soon.</p>
