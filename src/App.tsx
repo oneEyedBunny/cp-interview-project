@@ -3,6 +3,7 @@ import { Header } from "./components/layout/Header";
 import { TabNav } from "./components/layout/TabNav";
 import { TabPanel } from "./components/layout/TabPanel";
 import { IdeaList } from "./components/ideas/IdeaList";
+import { EvaluationMetricsTab } from "./components/evaluation/EvaluationMetricsTab";
 
 function App() {
   return (
@@ -19,7 +20,7 @@ function App() {
         <p>Phase 3 content coming soon.</p>
       </TabPanel>
       <TabPanel id="evaluation-metrics">
-        <p>Evaluation metrics coming soon.</p>
+        <EvaluationMetricsTab />
       </TabPanel>
     </TabsProvider>
   );

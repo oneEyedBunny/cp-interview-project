@@ -2,7 +2,7 @@ import type { RatingLevel } from "../../types/idea";
 import styles from "./RiskEffortBadge.module.css";
 
 interface RiskEffortBadgeProps {
-  label: string;
+  label?: string;
   value?: RatingLevel;
   onClick?: () => void;
 }
@@ -21,7 +21,7 @@ export function RiskEffortBadge({ label, value, onClick }: RiskEffortBadgeProps)
   const className = onClick
     ? `${styles.pill} ${styles[variant]} ${styles.clickable}`
     : `${styles.pill} ${styles[variant]}`;
-  const text = `${label}: ${value ?? "TBD"}`;
+  const text = label ? `${label}: ${value ?? "TBD"}` : (value ?? "TBD");
 
   if (onClick) {
     return (
