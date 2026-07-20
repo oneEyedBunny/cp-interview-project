@@ -1,0 +1,54 @@
+:root {
+  /* Color — brand */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-indigo: #4338ca;
+  --color-accent-sky: #38bdf8;
+
+  /* Color — neutrals */
+  --color-bg: #fafbff;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text-heading: #0f172a;
+  --color-text-body: #475569;
+  --color-text-muted: #64748b;
+
+  /* Color — status (Effort/Risk badges only) */
+  --color-success-text: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-warning-text: #c2410c;
+  --color-warning-bg: #ffedd5;
+  --color-danger-text: #b91c1c;
+  --color-danger-bg: #fee2e2;
+
+  /* Type */
+  --font-sans: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing — 8px grid */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.03);
+
+  /* Motion */
+  --transition-fast: 150ms ease;
+  --transition-hover: 200ms ease;
+}
