@@ -1,4 +1,4 @@
-# CivicPlus — Embedded AI Engineer Take-Home
+# CivicPlus — Embedded AI Engineer Take-Home Project
 
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
@@ -6,6 +6,8 @@
 ![Vercel](https://img.shields.io/badge/Deployed-Vercel-black?logo=vercel&logoColor=white)
 
 Prepared for the CivicPlus hiring team for the **Embedded AI Engineer (G&A)** role.
+
+Built as an interactive site instead of a static document, because exploring ideas is more fun that way.
 
 🔗 **Live site:** _TBD — filled in once deployed_
 🔗 **LinkedIn:** [linkedin.com/in/allyson-short](https://www.linkedin.com/in/allyson-short/)
@@ -46,8 +48,8 @@ npm run build    # production build
 
 ## About the Author
 
-<img src="docs/assets/author-photo.jpg" height="280" alt="Allyson Short with one of her foster dogs at training" />
+<img src="docs/assets/author-photo.png" height="280" alt="Allyson Short with one of her foster dogs at training" />
 
-Former financial analyst turned AI engineer with a passion for building practical AI applications. When I'm away from the keyboard, you'll usually find me fostering dogs in Savannah, GA.
+Built by a former financial analyst turned AI engineer who fosters dogs in Savannah, GA.
 
 ☕ Coffee for me. Treats for the dogs. 🐾
