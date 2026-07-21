@@ -26,7 +26,6 @@ export function RiskEffortBadge({ label, value, onClick }: RiskEffortBadgeProps)
   if (onClick) {
     return (
       <button type="button" className={className} onClick={onClick}>
-        <span className={styles.dot} />
         {text}
       </button>
     );
@@ -34,7 +33,6 @@ export function RiskEffortBadge({ label, value, onClick }: RiskEffortBadgeProps)
 
   return (
     <span className={className}>
-      <span className={styles.dot} />
       {text}
     </span>
   );

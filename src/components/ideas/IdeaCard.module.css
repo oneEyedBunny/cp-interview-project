@@ -56,12 +56,15 @@
 }
 
 .chevron {
-  font-size: 18px;
+  font-size: 10px;
   line-height: 1;
   color: var(--color-text-muted);
   flex-shrink: 0;
-  width: 20px;
-  text-align: center;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
 }
 
 .badges {

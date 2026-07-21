@@ -19,14 +19,26 @@
   --color-text-secondary: #CBD5E1;
   --color-text-muted: #94A3B8;
   --color-text-body: #CBD5E1;
+  --color-text-heading: #4F46E5;
 
   /* Status Colors */
   --color-success: #15803D;
-  --color-success-light: #DCFCE7;
+  --color-success-text: #15803D;
+  --color-success-bg: #C6F6D5;
   --color-warning: #C2410C;
-  --color-warning-light: #FFEDD5;
+  --color-warning-text: #C2410C;
+  --color-warning-bg: #FED7AA;
   --color-danger: #B91C1C;
-  --color-danger-light: #FEE2E2;
+  --color-danger-text: #B91C1C;
+  --color-danger-bg: #FECACA;
+
+  /* Rating Level Colors */
+  --color-rating-low: #15803D;
+  --color-rating-low-bg: #C6F6D5;
+  --color-rating-medium: #C2410C;
+  --color-rating-medium-bg: #FED7AA;
+  --color-rating-high: #B91C1C;
+  --color-rating-high-bg: #FECACA;
 
   /* Typography */
   --font-sans: "Inter", system-ui, sans-serif;
