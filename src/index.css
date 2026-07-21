@@ -3,7 +3,7 @@
 @import "@fontsource/inter/700.css";
 @import "@fontsource/jetbrains-mono/400.css";
 
-@import "./styles/tokens.css";
+@import "./styles/tokens-dark.css";
 
 *,
 *::before,
