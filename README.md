@@ -9,7 +9,7 @@ Prepared for the CivicPlus hiring team for the **Embedded AI Engineer (G&A)** ro
 
 Built as an interactive site instead of a static document, because exploring ideas is more fun that way.
 
-🔗 **Live site:** _TBD — filled in once deployed_
+🔗 **Live site:** [cp-interview-project.vercel.app](https://cp-interview-project.vercel.app/)
 🔗 **LinkedIn:** [linkedin.com/in/allyson-short](https://www.linkedin.com/in/allyson-short/)
 
 ## What's here
