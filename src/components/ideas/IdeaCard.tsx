@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
+import { CSSTransition } from "react-transition-group";
 import { useTabsContext } from "../../context/TabsContext";
 import type { Idea } from "../../types/idea";
 import { IdeaExpander } from "./IdeaExpander";
@@ -13,6 +14,14 @@ export function IdeaCard({ idea }: IdeaCardProps) {
   const [expanded, setExpanded] = useState(false);
   const { setActiveTab } = useTabsContext();
   const panelId = `idea-details-${idea.id}`;
+  const expanderRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (expanderRef.current) {
+      const height = expanderRef.current.scrollHeight;
+      expanderRef.current.style.setProperty("--expander-height", `${height}px`);
+    }
+  }, [expanded]);
 
   return (
     <article className={styles.card}>
@@ -30,7 +39,7 @@ export function IdeaCard({ idea }: IdeaCardProps) {
             <span className={styles.function}>{idea.function}</span>
           </span>
           <span className={styles.chevron} aria-hidden="true">
-            {expanded ? "−" : "+"}
+            {expanded ? "▼" : "▶"}
           </span>
         </button>
         <span className={styles.badges}>
@@ -46,7 +55,22 @@ export function IdeaCard({ idea }: IdeaCardProps) {
           />
         </span>
       </div>
-      {expanded && <IdeaExpander idea={idea} panelId={panelId} />}
+      <CSSTransition
+        in={expanded}
+        timeout={200}
+        classNames={{
+          enter: styles["expander-enter"],
+          enterActive: styles["expander-enter-active"],
+          exit: styles["expander-exit"],
+          exitActive: styles["expander-exit-active"],
+        }}
+        unmountOnExit
+        nodeRef={expanderRef}
+      >
+        <div ref={expanderRef}>
+          <IdeaExpander idea={idea} panelId={panelId} />
+        </div>
+      </CSSTransition>
     </article>
   );
 }

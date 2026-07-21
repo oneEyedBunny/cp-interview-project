@@ -5,7 +5,7 @@ export function Header() {
     <header className={styles.header}>
       <div className={styles.inner}>
         <p className={styles.eyebrow}>CivicPlus — Embedded AI Engineer</p>
-        <h1 className={styles.title}>AI Automation Opportunities for G&Amp;A</h1>
+        <h1 className={styles.title}>AI Automation Opportunities for G&A</h1>
         <p className={styles.subtitle}>
           Five ranked opportunities, two solution architectures, and a working n8n mock
           flow

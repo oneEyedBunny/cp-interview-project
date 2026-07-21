@@ -83,3 +83,30 @@
     width: 100%;
   }
 }
+
+/* CSSTransition animation classes */
+.expander-enter {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.expander-enter-active {
+  max-height: var(--expander-height, 500px);
+  opacity: 1;
+  overflow: hidden;
+  transition: max-height 200ms ease, opacity 200ms ease;
+}
+
+.expander-exit {
+  max-height: var(--expander-height, 500px);
+  opacity: 1;
+  overflow: hidden;
+}
+
+.expander-exit-active {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 200ms ease, opacity 200ms ease;
+}
