@@ -18,7 +18,9 @@ export interface Idea {
   whereAIFits?: string;
   impactHypothesis?: string;
   effort?: RatingLevel;
+  effortDescription?: string;
   risk?: RatingLevel;
+  riskDescription?: string;
   phase2?: Phase2Architecture;
 }
 
