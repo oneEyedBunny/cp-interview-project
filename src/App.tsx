@@ -7,9 +7,7 @@ import { IdeaList } from "./components/ideas/IdeaList";
 import { EvaluationMetricsTab } from "./components/evaluation/EvaluationMetricsTab";
 import { N8nShowcase } from "./components/n8n/N8nShowcase";
 
-// Lazy-loaded: mermaid pulls in every diagram type it supports (sequence,
-// gantt, C4, git graphs, ...) even though we only render flowcharts, so this
-// chunk is large. Phase 2 isn't the default tab, so it only downloads if
+// Lazy-loaded: Phase 2 isn't the default tab, so it only downloads if
 // someone actually clicks into it.
 const ArchitectureList = lazy(() =>
   import("./components/architecture/ArchitectureList").then((m) => ({

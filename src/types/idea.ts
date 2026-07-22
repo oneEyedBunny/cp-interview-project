@@ -1,7 +1,7 @@
 export type RatingLevel = "Very Low" | "Low" | "Medium" | "High" | "Very High";
 
 export interface Phase2Architecture {
-  mermaid: string;
+  diagramSrc: string;
   llmTier: string;
   orchestrationApproach: string;
   humanReview: string;
