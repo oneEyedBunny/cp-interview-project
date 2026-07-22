@@ -20,12 +20,35 @@ export function IdeaExpander({ idea, panelId }: IdeaExpanderProps) {
 }
 
 function Field({ label, value }: { label: string; value?: string | RatingLevel }) {
+  if (!value) {
+    return (
+      <div className={styles.field}>
+        <h4 className={styles.fieldLabel}>{label}</h4>
+        <p className={styles.placeholder}>Content coming soon.</p>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.field}>
       <h4 className={styles.fieldLabel}>{label}</h4>
-      <p className={value ? styles.fieldText : styles.placeholder}>
-        {value ?? "Content coming soon."}
-      </p>
+      <div className={styles.paragraphs}>
+        {value.split("\n\n").map((paragraph, i) => {
+          const [, reusabilityBody] = paragraph.match(/^Reusability:(.*)$/s) ?? [];
+          return (
+            <p key={i} className={styles.fieldText}>
+              {reusabilityBody !== undefined ? (
+                <>
+                  <em>Reusability:</em>
+                  {reusabilityBody}
+                </>
+              ) : (
+                paragraph
+              )}
+            </p>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -28,6 +28,12 @@
   font-style: italic;
 }
 
+.paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .fieldText {
   font-size: 14.5px;
   color: var(--color-text-body);
@@ -40,9 +46,4 @@
   color: var(--color-text-muted);
   font-style: italic;
   margin: 0;
-}
-
-.badgeRow {
-  display: flex;
-  gap: var(--space-1);
 }
