@@ -1,12 +1,18 @@
 export type RatingLevel = "Very Low" | "Low" | "Medium" | "High" | "Very High";
 
+export interface LabeledPoint {
+  label: string;
+  text: string;
+}
+
+export interface Phase2Section {
+  heading: string;
+  items: string[];
+}
+
 export interface Phase2Architecture {
-  diagramSrc: string;
-  llmTier: string;
-  orchestrationApproach: string;
-  humanReview: string;
-  successMetric: string;
-  assumptions: string[];
+  diagramSrc?: string;
+  sections?: Phase2Section[];
 }
 
 export interface Idea {
@@ -31,11 +37,6 @@ export interface RatingCriteriaRow {
   detail: string;
 }
 
-export interface ImpactCalcAssumption {
-  label: string;
-  text: string;
-}
-
 export interface ImpactCalcRow {
   ideaId: number;
   rank: number;
@@ -44,7 +45,7 @@ export interface ImpactCalcRow {
   currentHoursPerCycle: number;
   aiAssistedHoursPerCycle: number;
   annualHoursReturned: string;
-  assumptions?: ImpactCalcAssumption[];
+  assumptions?: LabeledPoint[];
 }
 
 export interface N8nContent {

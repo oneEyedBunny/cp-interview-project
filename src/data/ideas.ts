@@ -1,4 +1,6 @@
 import type { Idea } from "../types/idea";
+import contractVerifierDiagram from "../assets/architecture/contract-verifier.svg";
+import capExpenseDiagram from "../assets/architecture/cap-expense.svg";
 
 // Rank order is provisional (matches the Impact Hypothesis Calc cost-savings
 // sort) — final stack-rank is still being decided. Reordering is a one-line
@@ -17,6 +19,38 @@ export const ideas: Idea[] = [
     riskDescription: "Because binding legal commitments carry direct financial exposure, we have to guard against missed promises or AI hallucinations. We contain this risk by keeping the tool strictly in a co-pilot role—the agent never signs agreements or alters live records autonomously. A lawyer remains firmly in the loop to make the final judgment call. I kept this at Medium Risk rather than Low because user habituation is a real concern; legal reviewers must stay vigilant and avoid passively accepting automated flags.",
     impactStat: "~364 hrs/yr",
     impactHypothesis: "Could return an estimated 364 hours annually to legal counsel, assuming roughly two contract executions per week at your revenue scale, with sales spared some of the clarification back-and-forth. The hours are probably the smaller piece; the larger payoff would be liability avoidance, since a single missed SLA commitment in a municipal contract could outweigh the entire time savings. In production, the honest efficiency measure would be contract cycle time rather than hours, converted back to this model through assumptions validated in discovery. If the manual review pattern holds, this also shortens quote-to-cash for customers as deal volume grows, directly supporting a stated strategic initiative.",
+    phase2: {
+      diagramSrc: contractVerifierDiagram,
+      sections: [
+        {
+          heading: "Orchestration & Integration",
+          items: [
+            "Salesforce stage that represents bid has been won.",
+            "One db because vector volume is per-contract, one backup story, and easier joins. Needs a purge cadence to keep storage cost manageable.",
+          ],
+        },
+        {
+          heading: "Models & Retrieval",
+          items: [
+            "Frontier-tier models where errors are silent; Token savings come from the retrieval architecture, each frontier call sees a few clauses.",
+            "Contracts self-reference (\"as defined in Section 4.2\"), so clause-boundary chunking and the retrieval similarity threshold are the two tuning surfaces.",
+            "Prompt versioning: Extract and Judge prompts are engineering-owned and versioned in the registry; a prompt change is a version bump that re-runs the eval suite before release. Rules of engagement mirror the cap/expense architecture — prompts are code, gated like code.",
+          ],
+        },
+        {
+          heading: "Governance & Human Oversight",
+          items: ["Possible VPC hosting if required."],
+        },
+        {
+          heading: "Measurement & Evaluation",
+          items: [
+            "Eval-suite recall (release gate) · flag precision · contract cycle time · flag override rate. Rising overrides suggest model drift; near-zero overrides suggest rubber-stamping — both are signals. Reviewer effort is validated by asking legal, not by instrumenting them.",
+            "In production, the primary efficiency metric is cycle time (contract entering review → all flags resolved) rather than hours, since reading time on a dashboard can't be measured honestly. Cycle time converts to the hours model via assumption: X flags per contract at an estimated Y minutes of active review each, validated by periodically asking legal rather than instrumenting them. Both the conversion and the baseline would be revised through discovery.",
+            "Recall is tested offline against a golden dataset of labeled document pairs with seeded mismatches — deterministic checks compute recall on planted errors, and an LLM-as-judge from a different model family (to avoid self-grading bias) grades fuzzy extraction and resolution-language quality. The suite gates every prompt or model change; seeded errors never enter live contracts. Selective second-opinion verification on low-confidence flags is a possible V2 enhancement.",
+          ],
+        },
+      ],
+    },
   },
   {
     id: 5,
@@ -24,13 +58,16 @@ export const ideas: Idea[] = [
     title: "Software Capitalization & Expense Tagger",
     function: "Accounting",
     process: "Each month, accountants \"close the books\" and split software engineering costs (salaries, contractor fees, etc.) between capitalization and expense based on the type of work performed and the stage the project is at. This split is usually painful because accountants have to decipher engineering-speak in Jira tickets or chase down Engineering managers. Jira tickets are written by engineers, for engineers not for accountants.",
-    whereAIFits: "AI excels at semantic understanding where traditional code fails to parse technical context or engineering slang. Since Jira, NetSuite, and GitHub all offer robust APIs, this is a great low-hanging-fruit project to eliminate manual data matching and back-and-forth reviews. It also builds an automated, auditable record that speeds up the monthly close.\n\nAn AI agent reads Jira epic descriptions and GitHub pull request (PR) summaries, determines whether the work is new feature development (capitalizable) or maintenance/bug fixes (expense), and applies the correct accounting classification. Using standard engineering run rates, the agent prepares a proposed journal entry (JE) and attaches the supporting documentation to a centralized database. Accounting is then the HITL and reviews and approves (or adjusts) the entry. Upon approval, the agent posts the JE directly to NetSuite via the API. A future enhancement could be to auto-export this audit trail to simplify year-end financial audits.\n\nReusability: The text-classification core (ingest ticket/PR text → classify against defined rules → route to review queue) is a pattern G&A team can reuse. Expense report categorization and vendor invoice coding are the same machine with different rules.",
+    whereAIFits: "AI excels at semantic understanding where traditional code fails to parse technical context or engineering slang. Since Jira, NetSuite, and GitHub all offer robust APIs, this is a great low-hanging-fruit project to eliminate manual data matching and back-and-forth reviews. It also builds an automated, auditable record that speeds up the monthly close.\n\nAn AI agent reads Jira epic descriptions and determines whether the work is new feature development (capitalizable) or maintenance/bug fixes (expense), and applies the correct accounting classification. The agent stages each classification with supporting documentation in a centralized database. Accounting is the HITL and controls the final classification of every line; the JE is then assembled by allocating actual period costs across the confirmed split. The agent posts it to NetSuite as a draft entry, where NetSuite's own approval workflow completes the final mile.\n\nReusability: The text-classification core (ingest ticket text → classify against defined rules → route to review queue) is a pattern G&A team can reuse. Expense report categorization and vendor invoice coding are the same machine with different rules.",
     impactStat: "~228 hrs/yr",
     impactHypothesis: "Could return an estimated 228 hours annually across twelve closes, likely split between accountants interpreting tickets and engineering managers fielding context requests. Beyond hours, this classification feeds gross margin reporting, so consistency and an audit trail may matter as much as speed. Any time recovered lands in what's typically accounting's most compressed week of the month.",
     effort: "Low",
-    effortDescription: "A linear, conditional text-classification workflow using standard Jira and GitHub webhooks and APIs. It doesn't require complex multi-agent orchestration or conversational memory, it simply ingests text, evaluates it against defined accounting rules, and routes it to a review queue.",
+    effortDescription: "A linear, conditional text-classification workflow using standard Jira webhooks and APIs. It doesn't require complex multi-agent orchestration or conversational memory, it simply ingests text, evaluates it against defined accounting rules, and routes it to a review queue.",
     risk: "Medium",
     riskDescription: "Misclassifications or hallucinations could lead to GL errors. This is easily mitigated with a Human-in-the-Loop (HITL) checkpoint: the AI never posts directly to the general ledger without human sign-off. Storing full record history in a database ensures complete data traceability and compliance.",
+    phase2: {
+      diagramSrc: capExpenseDiagram,
+    },
   },
   {
     id: 2,

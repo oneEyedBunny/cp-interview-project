@@ -1,0 +1,120 @@
+<svg width="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 1500" preserveAspectRatio="xMinYMin meet">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="1360" height="1500" fill="#0d1526"/>
+
+<rect x="104" y="104" width="300" height="112" rx="12" fill="#16213a" stroke="#3d4a6b"/>
+<text x="254" y="148" fill="#c7d0e8" font-size="24" font-weight="500" text-anchor="middle" font-family="sans-serif">Salesforce Opportunity</text>
+<text x="254" y="184" fill="#7d8cb8" font-size="19" text-anchor="middle" font-family="sans-serif">contracting / award stage</text>
+
+<rect x="428" y="104" width="300" height="112" rx="12" fill="#16213a" stroke="#3d4a6b"/>
+<text x="578" y="148" fill="#c7d0e8" font-size="24" font-weight="500" text-anchor="middle" font-family="sans-serif">Draft contract in CLM</text>
+<text x="578" y="184" fill="#7d8cb8" font-size="19" text-anchor="middle" font-family="sans-serif">legal SOR</text>
+
+<rect x="780" y="80" width="500" height="300" rx="16" fill="#111a30" stroke="#2a3654"/>
+<text x="812" y="130" fill="#8b8bf5" font-size="26" font-weight="500" font-family="sans-serif">Offline eval suite - release gate</text>
+<ellipse cx="1030" cy="242" rx="218" ry="10" fill="#16304f" stroke="#5a9bd8"/>
+<rect x="812" y="172" width="436" height="70" fill="#16304f"/>
+<line x1="812" y1="172" x2="812" y2="242" stroke="#5a9bd8"/>
+<line x1="1248" y1="172" x2="1248" y2="242" stroke="#5a9bd8"/>
+<ellipse cx="1030" cy="172" rx="218" ry="10" fill="#16304f" stroke="#5a9bd8"/>
+<text x="1030" y="216" fill="#d6e6f7" font-size="19" text-anchor="middle" font-family="sans-serif">Golden dataset: seeded errors</text>
+<rect x="812" y="272" width="208" height="68" rx="8" fill="#252d3d" stroke="#6b7691"/>
+<text x="916" y="312" fill="#c7d0e8" font-size="19" text-anchor="middle" font-family="sans-serif">Deterministic checks</text>
+<rect x="1040" y="272" width="208" height="68" rx="8" fill="#252d3d" stroke="#6b7691"/>
+<text x="1144" y="312" fill="#c7d0e8" font-size="19" text-anchor="middle" font-family="sans-serif">LLM judge</text>
+
+<line x1="254" y1="216" x2="254" y2="496" stroke="#7d8cb8" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M578 216 L578 380 L320 380 L320 496" fill="none" stroke="#7d8cb8" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M1030 380 L1030 460 L620 460 L620 496" fill="none" stroke="#7d8cb8" stroke-width="2" stroke-dasharray="8 8" marker-end="url(#ar)"/>
+
+<rect x="80" y="500" width="720" height="460" rx="16" fill="#111a30" stroke="#2a3654"/>
+<text x="112" y="550" fill="#8b8bf5" font-size="26" font-weight="500" font-family="sans-serif">AI pipeline</text>
+
+<rect x="104" y="580" width="320" height="112" rx="12" fill="#2b2a6e" stroke="#8b8bf5"/>
+<text x="264" y="624" fill="#dfe3ff" font-size="22" font-weight="500" text-anchor="middle" font-family="sans-serif">Extract</text>
+<text x="264" y="660" fill="#afa9ec" font-size="18" text-anchor="middle" font-family="sans-serif">frontier LLM: commitments from RFP</text>
+
+<rect x="456" y="580" width="320" height="112" rx="12" fill="#123d33" stroke="#5fd4ae"/>
+<text x="616" y="624" fill="#d9f5ea" font-size="22" font-weight="500" text-anchor="middle" font-family="sans-serif">Retrieve</text>
+<text x="616" y="660" fill="#7fd4b5" font-size="18" text-anchor="middle" font-family="sans-serif">embeddings: top-k clauses</text>
+
+<rect x="104" y="740" width="320" height="112" rx="12" fill="#2b2a6e" stroke="#8b8bf5"/>
+<text x="264" y="784" fill="#dfe3ff" font-size="22" font-weight="500" text-anchor="middle" font-family="sans-serif">Judge</text>
+<text x="264" y="820" fill="#afa9ec" font-size="18" text-anchor="middle" font-family="sans-serif">frontier LLM: match + resolution</text>
+
+<rect x="456" y="740" width="320" height="112" rx="12" fill="#123d33" stroke="#5fd4ae"/>
+<text x="616" y="784" fill="#d9f5ea" font-size="22" font-weight="500" text-anchor="middle" font-family="sans-serif">Classify + format</text>
+<text x="616" y="820" fill="#7fd4b5" font-size="18" text-anchor="middle" font-family="sans-serif">lightweight LLM: tag + package</text>
+
+<line x1="432" y1="636" x2="448" y2="636" stroke="#7d8cb8" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M616 696 L616 716 L264 716 L264 732" fill="none" stroke="#7d8cb8" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="432" y1="796" x2="448" y2="796" stroke="#7d8cb8" stroke-width="2" marker-end="url(#ar)"/>
+
+<rect x="840" y="500" width="440" height="460" rx="16" fill="#111a30" stroke="#2a3654"/>
+<text x="872" y="550" fill="#8b8bf5" font-size="26" font-weight="500" font-family="sans-serif">Workflow data layer</text>
+<text x="872" y="582" fill="#7d8cb8" font-size="18" font-family="sans-serif">single Postgres + pgvector</text>
+
+<ellipse cx="1060" cy="666" rx="180" ry="11" fill="#16304f" stroke="#5a9bd8"/>
+<rect x="880" y="606" width="360" height="60" fill="#16304f"/>
+<line x1="880" y1="606" x2="880" y2="666" stroke="#5a9bd8"/>
+<line x1="1240" y1="606" x2="1240" y2="666" stroke="#5a9bd8"/>
+<ellipse cx="1060" cy="606" rx="180" ry="11" fill="#16304f" stroke="#5a9bd8"/>
+<text x="1060" y="644" fill="#d6e6f7" font-size="20" text-anchor="middle" font-family="sans-serif">Commitment register</text>
+<ellipse cx="1060" cy="758" rx="180" ry="11" fill="#16304f" stroke="#5a9bd8"/>
+<rect x="880" y="698" width="360" height="60" fill="#16304f"/>
+<line x1="880" y1="698" x2="880" y2="758" stroke="#5a9bd8"/>
+<line x1="1240" y1="698" x2="1240" y2="758" stroke="#5a9bd8"/>
+<ellipse cx="1060" cy="698" rx="180" ry="11" fill="#16304f" stroke="#5a9bd8"/>
+<text x="1060" y="736" fill="#d6e6f7" font-size="20" text-anchor="middle" font-family="sans-serif">Clause vector index</text>
+<ellipse cx="1060" cy="850" rx="180" ry="11" fill="#16304f" stroke="#5a9bd8"/>
+<rect x="880" y="790" width="360" height="60" fill="#16304f"/>
+<line x1="880" y1="790" x2="880" y2="850" stroke="#5a9bd8"/>
+<line x1="1240" y1="790" x2="1240" y2="850" stroke="#5a9bd8"/>
+<ellipse cx="1060" cy="790" rx="180" ry="11" fill="#16304f" stroke="#5a9bd8"/>
+<text x="1060" y="828" fill="#d6e6f7" font-size="17" text-anchor="middle" font-family="sans-serif">Prompt registry: eng-owned, versioned</text>
+<ellipse cx="1060" cy="942" rx="180" ry="11" fill="#16304f" stroke="#5a9bd8"/>
+<rect x="880" y="882" width="360" height="60" fill="#16304f"/>
+<line x1="880" y1="882" x2="880" y2="942" stroke="#5a9bd8"/>
+<line x1="1240" y1="882" x2="1240" y2="942" stroke="#5a9bd8"/>
+<ellipse cx="1060" cy="882" rx="180" ry="11" fill="#16304f" stroke="#5a9bd8"/>
+<text x="1060" y="920" fill="#d6e6f7" font-size="20" text-anchor="middle" font-family="sans-serif">Flags + revisions</text>
+
+<line x1="804" y1="730" x2="834" y2="730" stroke="#7d8cb8" stroke-width="2" marker-end="url(#ar)"/>
+
+<path d="M1060 964 L1060 1004 L292 1004 L292 1036" fill="none" stroke="#7d8cb8" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1180" y1="1036" x2="1180" y2="968" stroke="#7d8cb8" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ar)"/>
+<text x="1196" y="1002" fill="#7d8cb8" font-size="18" font-family="sans-serif">dispositions</text>
+<text x="1196" y="1024" fill="#7d8cb8" font-size="18" font-family="sans-serif">logged</text>
+<text x="640" y="994" fill="#7d8cb8" font-size="18" text-anchor="middle" font-family="sans-serif">staged flags</text>
+
+<rect x="80" y="1040" width="1200" height="220" rx="16" fill="#111a30" stroke="#2a3654"/>
+<text x="112" y="1090" fill="#8b8bf5" font-size="26" font-weight="500" font-family="sans-serif">HITL</text>
+
+<rect x="112" y="1116" width="360" height="112" rx="12" fill="#4a2a12" stroke="#e8a664"/>
+<text x="292" y="1160" fill="#f7e8d6" font-size="22" font-weight="500" text-anchor="middle" font-family="sans-serif">Legal review dashboard</text>
+<text x="292" y="1196" fill="#e8a664" font-size="18" text-anchor="middle" font-family="sans-serif">flags + proposed resolutions</text>
+
+<rect x="500" y="1116" width="380" height="112" rx="12" fill="#4a2a12" stroke="#e8a664"/>
+<text x="690" y="1160" fill="#f7e8d6" font-size="22" font-weight="500" text-anchor="middle" font-family="sans-serif">Legal counsel: accountable</text>
+<text x="690" y="1196" fill="#e8a664" font-size="18" text-anchor="middle" font-family="sans-serif">accept / modify / reject each flag</text>
+
+<rect x="908" y="1116" width="340" height="112" rx="12" fill="#4a2a12" stroke="#e8a664"/>
+<text x="1078" y="1160" fill="#f7e8d6" font-size="22" font-weight="500" text-anchor="middle" font-family="sans-serif">Sales: consulted</text>
+<text x="1078" y="1196" fill="#e8a664" font-size="18" text-anchor="middle" font-family="sans-serif">intent-dependent flags</text>
+
+<line x1="480" y1="1172" x2="494" y2="1172" stroke="#7d8cb8" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="888" y1="1172" x2="902" y2="1172" stroke="#7d8cb8" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ar)"/>
+
+
+
+
+<line x1="690" y1="1236" x2="690" y2="1340" stroke="#7d8cb8" stroke-width="2" marker-end="url(#ar)"/>
+<text x="706" y="1292" fill="#7d8cb8" font-size="18" font-family="sans-serif">all flags resolved: revision + flag log</text>
+<ellipse cx="690" cy="1440" rx="180" ry="14" fill="#16304f" stroke="#5a9bd8"/>
+<rect x="510" y="1356" width="360" height="84" fill="#16304f"/>
+<line x1="510" y1="1356" x2="510" y2="1440" stroke="#5a9bd8"/>
+<line x1="870" y1="1356" x2="870" y2="1440" stroke="#5a9bd8"/>
+<ellipse cx="690" cy="1356" rx="180" ry="14" fill="#16304f" stroke="#5a9bd8"/>
+<text x="690" y="1394" fill="#d6e6f7" font-size="22" font-weight="500" text-anchor="middle" font-family="sans-serif">CLM / system of record</text>
+
+</svg>

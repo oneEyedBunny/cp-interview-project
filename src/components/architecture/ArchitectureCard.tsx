@@ -30,33 +30,27 @@ export function ArchitectureCard({ idea }: ArchitectureCardProps) {
       </button>
       <Expander in={expanded}>
         <div id={panelId} className={styles.details}>
-          <DiagramImage src={phase2.diagramSrc} alt={`${idea.title} architecture diagram`} />
-          <dl className={styles.calls}>
-            <div>
-              <dt>LLM Tier</dt>
-              <dd>{phase2.llmTier}</dd>
-            </div>
-            <div>
-              <dt>Orchestration</dt>
-              <dd>{phase2.orchestrationApproach}</dd>
-            </div>
-            <div>
-              <dt>Human Review</dt>
-              <dd>{phase2.humanReview}</dd>
-            </div>
-            <div>
-              <dt>Success Metric</dt>
-              <dd>{phase2.successMetric}</dd>
-            </div>
-          </dl>
-          <div className={styles.assumptions}>
-            <h4>Assumptions &amp; Gaps</h4>
-            <ul>
-              {phase2.assumptions.map((assumption) => (
-                <li key={assumption}>{assumption}</li>
-              ))}
-            </ul>
-          </div>
+          {phase2.diagramSrc ? (
+            <DiagramImage src={phase2.diagramSrc} alt={`${idea.title} architecture diagram`} />
+          ) : (
+            <p className={styles.placeholder}>Diagram coming soon.</p>
+          )}
+          {phase2.sections && phase2.sections.length > 0 ? (
+            phase2.sections.map((section) => (
+              <div key={section.heading} className={styles.section}>
+                <h4 className={styles.sectionHeading}>{section.heading}</h4>
+                <div className={styles.sectionList}>
+                  {section.items.map((item, i) => (
+                    <p key={i} className={styles.sectionItemText}>
+                      {item}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            ))
+          ) : (
+            <p className={styles.placeholder}>Architecture write-up coming soon.</p>
+          )}
         </div>
       </Expander>
     </article>
