@@ -12,14 +12,22 @@ export function IdeaExpander({ idea, panelId }: IdeaExpanderProps) {
     <div className={styles.expander} id={panelId}>
       <Field label="The Process" value={idea.process} />
       <Field label="Where AI Fits" value={idea.whereAIFits} />
-      <Field label="Impact Hypothesis" value={idea.impactHypothesis} />
+      <Field label="Impact Hypothesis" value={idea.impactHypothesis} stats={idea.impactStats} />
       <RatingField label="Effort" value={idea.effort} description={idea.effortDescription} />
       <RatingField label="Risk" value={idea.risk} description={idea.riskDescription} />
     </div>
   );
 }
 
-function Field({ label, value }: { label: string; value?: string | RatingLevel }) {
+function Field({
+  label,
+  value,
+  stats,
+}: {
+  label: string;
+  value?: string | RatingLevel;
+  stats?: [string, string];
+}) {
   if (!value) {
     return (
       <div className={styles.field}>
@@ -31,7 +39,17 @@ function Field({ label, value }: { label: string; value?: string | RatingLevel }
 
   return (
     <div className={styles.field}>
-      <h4 className={styles.fieldLabel}>{label}</h4>
+      {stats ? (
+        <div className={styles.fieldHeader}>
+          <h4 className={styles.fieldLabel}>{label}</h4>
+          <div className={styles.statRow}>
+            <span className={`${styles.stat} ${styles.statPrimary}`}>{stats[0]}</span>
+            <span className={`${styles.stat} ${styles.statSecondary}`}>{stats[1]}</span>
+          </div>
+        </div>
+      ) : (
+        <h4 className={styles.fieldLabel}>{label}</h4>
+      )}
       <div className={styles.paragraphs}>
         {value.split("\n\n").map((paragraph, i) => {
           const [, reusabilityBody] = paragraph.match(/^Reusability:(.*)$/s) ?? [];

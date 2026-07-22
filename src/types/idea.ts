@@ -16,6 +16,7 @@ export interface Idea {
   function: string;
   process?: string;
   whereAIFits?: string;
+  impactStats?: [string, string];
   impactHypothesis?: string;
   effort?: RatingLevel;
   effortDescription?: string;
