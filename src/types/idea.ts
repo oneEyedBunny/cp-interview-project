@@ -16,7 +16,7 @@ export interface Idea {
   function: string;
   process?: string;
   whereAIFits?: string;
-  impactStats?: [string, string];
+  impactStat?: string;
   impactHypothesis?: string;
   effort?: RatingLevel;
   effortDescription?: string;
@@ -31,18 +31,20 @@ export interface RatingCriteriaRow {
   detail: string;
 }
 
+export interface ImpactCalcAssumption {
+  label: string;
+  text: string;
+}
+
 export interface ImpactCalcRow {
+  ideaId: number;
+  rank: number;
   idea: string;
-  primaryBeneficiary: string;
-  secondaryBeneficiary: string;
   annualFrequency: number;
-  currentHours: number;
-  estimatedAiHours: number;
-  hoursSaved: number;
-  totalAnnualHoursSaved: number;
-  deptRunRate: number;
-  costSavings: number;
-  strategicValue: string;
+  currentHoursPerCycle: number;
+  aiAssistedHoursPerCycle: number;
+  annualHoursReturned: string;
+  assumptions?: ImpactCalcAssumption[];
 }
 
 export interface N8nContent {

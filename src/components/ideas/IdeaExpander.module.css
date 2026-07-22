@@ -35,12 +35,6 @@
   gap: 8px;
 }
 
-.statRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 .stat {
   display: inline-flex;
   align-items: center;
@@ -49,14 +43,6 @@
   padding: 4px 12px;
   border-radius: 20px;
   line-height: 1.4;
-}
-
-.statPrimary {
-  color: var(--color-secondary-indigo);
-  background: color-mix(in srgb, var(--color-secondary-indigo) 18%, transparent);
-}
-
-.statSecondary {
   color: var(--color-accent-cyan);
   background: color-mix(in srgb, var(--color-accent-cyan) 18%, transparent);
 }
@@ -79,4 +65,23 @@
   color: var(--color-text-muted);
   font-style: italic;
   margin: 0;
+}
+
+.calcLink {
+  align-self: flex-start;
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-cyan);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.calcLink:hover {
+  filter: brightness(1.15);
 }

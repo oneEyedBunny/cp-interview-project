@@ -28,3 +28,6 @@ docs/build-plan-sausageMaking.md
 
 # Local Claude Code permission overrides — machine-specific, not for the repo
 .claude/settings.local.json
+
+# Local tech debt / working notes — not for the public repo
+TECH_DEBT.md

@@ -1,4 +1,5 @@
 import type { Idea, RatingLevel } from "../../types/idea";
+import { useTabsContext } from "../../context/TabsContext";
 import { RiskEffortBadge } from "./RiskEffortBadge";
 import styles from "./IdeaExpander.module.css";
 
@@ -8,11 +9,18 @@ interface IdeaExpanderProps {
 }
 
 export function IdeaExpander({ idea, panelId }: IdeaExpanderProps) {
+  const { goToImpactRow } = useTabsContext();
+
   return (
     <div className={styles.expander} id={panelId}>
       <Field label="The Process" value={idea.process} />
       <Field label="Where AI Fits" value={idea.whereAIFits} />
-      <Field label="Impact Hypothesis" value={idea.impactHypothesis} stats={idea.impactStats} />
+      <Field
+        label="Impact Hypothesis"
+        value={idea.impactHypothesis}
+        stat={idea.impactStat}
+        onCalcLinkClick={idea.impactHypothesis ? () => goToImpactRow(idea.id) : undefined}
+      />
       <RatingField label="Effort" value={idea.effort} description={idea.effortDescription} />
       <RatingField label="Risk" value={idea.risk} description={idea.riskDescription} />
     </div>
@@ -22,11 +30,13 @@ export function IdeaExpander({ idea, panelId }: IdeaExpanderProps) {
 function Field({
   label,
   value,
-  stats,
+  stat,
+  onCalcLinkClick,
 }: {
   label: string;
   value?: string | RatingLevel;
-  stats?: [string, string];
+  stat?: string;
+  onCalcLinkClick?: () => void;
 }) {
   if (!value) {
     return (
@@ -39,13 +49,10 @@ function Field({
 
   return (
     <div className={styles.field}>
-      {stats ? (
+      {stat ? (
         <div className={styles.fieldHeader}>
           <h4 className={styles.fieldLabel}>{label}</h4>
-          <div className={styles.statRow}>
-            <span className={`${styles.stat} ${styles.statPrimary}`}>{stats[0]}</span>
-            <span className={`${styles.stat} ${styles.statSecondary}`}>{stats[1]}</span>
-          </div>
+          <span className={styles.stat}>{stat}</span>
         </div>
       ) : (
         <h4 className={styles.fieldLabel}>{label}</h4>
@@ -67,6 +74,11 @@ function Field({
           );
         })}
       </div>
+      {onCalcLinkClick && (
+        <button type="button" className={styles.calcLink} onClick={onCalcLinkClick}>
+          Calculation Details
+        </button>
+      )}
     </div>
   );
 }

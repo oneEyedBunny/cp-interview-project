@@ -1,5 +1,5 @@
 import { effortCriteria, riskCriteria } from "../../data/criteria";
-import { impactCalcRows } from "../../data/impactCalc";
+import { globalAssumptions, impactCalcRows } from "../../data/impactCalc";
 import { ImpactCalcTable } from "./ImpactCalcTable";
 import { RatingTable } from "./RatingTable";
 import styles from "./EvaluationMetricsTab.module.css";
@@ -21,7 +21,7 @@ export function EvaluationMetricsTab() {
           columnLabels={["Rating", "Risk Triggers & Data Sensitivity", "Exposure & Mitigation"]}
         />
       </div>
-      <ImpactCalcTable rows={impactCalcRows} />
+      <ImpactCalcTable rows={impactCalcRows} globalAssumptions={globalAssumptions} />
     </div>
   );
 }
