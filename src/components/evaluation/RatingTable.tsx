@@ -4,13 +4,22 @@ import styles from "./RatingTable.module.css";
 
 interface RatingTableProps {
   title: string;
+  subtitle?: string;
   rows: RatingCriteriaRow[];
+  columnLabels?: [string, string, string];
 }
 
-export function RatingTable({ title, rows }: RatingTableProps) {
+export function RatingTable({
+  title,
+  subtitle,
+  rows,
+  columnLabels = ["Rating", "Definition", "Detail"],
+}: RatingTableProps) {
+  const [ratingLabel, definitionLabel, detailLabel] = columnLabels;
   return (
     <div className={styles.wrap}>
       <h3 className={styles.title}>{title}</h3>
+      {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
       {rows.length === 0 ? (
         <p className={styles.empty}>Criteria coming soon.</p>
       ) : (
@@ -18,9 +27,9 @@ export function RatingTable({ title, rows }: RatingTableProps) {
           <table className={styles.table}>
             <thead>
               <tr>
-                <th>Rating</th>
-                <th>Definition</th>
-                <th>Detail</th>
+                <th>{ratingLabel}</th>
+                <th>{definitionLabel}</th>
+                <th>{detailLabel}</th>
               </tr>
             </thead>
             <tbody>
