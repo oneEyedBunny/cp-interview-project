@@ -1,0 +1,437 @@
+{
+  "name": "Software Cap-Expense Classifier (Demo)FINAL",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6f7f64a4-7b40-49fa-801b-712cd82c8e23",
+      "name": "Demo trigger (manual)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// MOCK JIRA EXPORT — stands in for the Jira API call.\n// Period: closed epics + tickets. Includes: one clear feature epic,\n// one clear maintenance epic, one MIXED epic (forces ticket-level drill),\n// and one thin ticket (forces the unclassifiable flag).\nconst epics = [\n  {\n    epicKey: 'PLAT-100',\n    epicSummary: 'Build citizen self-service permit portal',\n    epicDescription: 'New resident-facing portal for permit applications: form builder, payment integration, status tracking. Net-new product capability.',\n    storyPoints: 34,\n    tickets: [\n      { key: 'PLAT-101', summary: 'Design permit application data model', points: 8 },\n      { key: 'PLAT-102', summary: 'Build form submission API + payment hook', points: 13 },\n      { key: 'PLAT-103', summary: 'Portal frontend: application wizard', points: 13 }\n    ]\n  },\n  {\n    epicKey: 'OPS-200',\n    epicSummary: 'Q2 platform maintenance and bugfixes',\n    epicDescription: 'Routine maintenance: dependency upgrades, bug backlog burn-down, minor performance fixes on existing services.',\n    storyPoints: 21,\n    tickets: [\n      { key: 'OPS-201', summary: 'Upgrade Node 18 -> 20 across services', points: 8 },\n      { key: 'OPS-202', summary: 'Fix pagination bug in reports list', points: 5 },\n      { key: 'OPS-203', summary: 'fixed stuff', points: 8 }\n    ]\n  },\n  {\n    epicKey: 'DATA-300',\n    epicSummary: 'Reporting engine: new dashboards + query fixes',\n    epicDescription: 'Mixed scope: ships two brand-new analytics dashboards (new capability) AND resolves a backlog of query-performance defects in the existing engine.',\n    storyPoints: 26,\n    tickets: [\n      { key: 'DATA-301', summary: 'New dashboard: permit volume analytics', points: 13 },\n      { key: 'DATA-302', summary: 'sprint carryover items', points: 3 },\n      { key: 'DATA-303', summary: 'New dashboard: revenue by department', points: 5 }\n    ]\n  }\n];\nreturn epics.map(e => ({ json: e }));"
+      },
+      "id": "17d03aae-8409-4ed7-8b7e-1ae085989c51",
+      "name": "Jira export (mock)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// GATHER (deterministic) — join epics to children, build classification units.\n// Epic-first doctrine: the unit of classification is the EPIC, with child\n// ticket summaries attached as context. No LLM here.\nreturn items.map(item => {\n  const e = item.json;\n  return { json: {\n    unitId: e.epicKey,\n    epicSummary: e.epicSummary,\n    epicDescription: e.epicDescription,\n    storyPoints: e.storyPoints,\n    childTickets: e.tickets.map(t => `${t.key} (${t.points}pt): ${t.summary}`).join(' | '),\n    ticketDetail: e.tickets\n  }};\n});"
+      },
+      "id": "196dab4f-700a-41f6-955f-39eee828c8b5",
+      "name": "Gather — join epics to children",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// RULES TABLE (accounting-owned) — in production this is read from the\n// workflow database at runtime, edited by accounting, never by engineering.\n// The agent APPLIES policy; it does not own it.\nconst rules = `CLASSIFICATION RULES (owned by Accounting, v1.3):\\n1. CAPITALIZE: work creating NEW features, products, or capabilities that did not previously exist (application development stage).\\n2. EXPENSE: bug fixes, maintenance, dependency upgrades, performance fixes to EXISTING functionality, refactoring without new capability.\\n3. MIXED epics: classify each child ticket separately using rules 1-2.\\n4. If the work description is too thin to classify confidently, flag as UNCLASSIFIABLE rather than guessing.`;\nreturn items.map(item => ({ json: { ...item.json, rules } }));"
+      },
+      "id": "a0a7aa58-340b-420d-9686-4c6c647b7bef",
+      "name": "Rules table (acct DB stub)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  model: 'openai/gpt-oss-120b',\n  temperature: 0,\n  response_format: { type: 'json_object' },\n  messages: [\n    { role: 'system', content: $json.systemPrompt },\n    { role: 'user', content: $json.rules + '\\n\\nEPIC: ' + $json.epicSummary + '\\nDESCRIPTION: ' + $json.epicDescription + '\\nCHILD TICKETS: ' + $json.childTickets + '\\n\\nClassify this epic. If the epic is clearly one category, classify at epic level and children inherit. If MIXED, classify each child ticket. Respond as JSON: { \"unitId\": string, \"epicLevel\": \"CAPITALIZE\"|\"EXPENSE\"|\"MIXED\", \"confidence\": number 0-1, \"rationale\": string (1 sentence), \"ticketClassifications\": [ { \"key\": string, \"classification\": \"CAPITALIZE\"|\"EXPENSE\"|\"UNCLASSIFIABLE\", \"confidence\": number, \"rationale\": string } ] (empty array unless MIXED or a ticket is unclassifiable) }' }\n  ]\n}) }}",
+        "options": {}
+      },
+      "id": "70bfcbaa-aea3-4f37-b861-8b9a2fbf6de4",
+      "name": "Classify (Groq gpt-oss-120b)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1104,
+        144
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "944oCPccC4IdEnuE",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// PARSE + MERGE — deterministic. Attaches the model's classification back\n// onto the original unit (story points travel with it for allocation).\nconst gathered = $('Prompt registry (eng-owned, versioned)').all();\nreturn items.map((item, i) => {\n  let parsed;\n  try {\n    parsed = JSON.parse(item.json.choices[0].message.content);\n  } catch (e) {\n    parsed = { epicLevel: 'UNCLASSIFIABLE', confidence: 0, rationale: 'Model response was not valid JSON', ticketClassifications: [] };\n  }\n  const src = gathered[i].json;\n  const hasFlags = (parsed.ticketClassifications || []).some(t => t.classification === 'UNCLASSIFIABLE');\n  return { json: {\n    unitId: src.unitId,\n    epicSummary: src.epicSummary,\n    storyPoints: src.storyPoints,\n    ticketDetail: src.ticketDetail,\n    classification: parsed.epicLevel,\n    confidence: parsed.confidence,\n    rationale: parsed.rationale,\n    ticketClassifications: parsed.ticketClassifications || [],\n    thinTicketFlag: hasFlags\n  }};\n});"
+      },
+      "id": "5eadade7-a040-46ca-89a5-cccaf7e9a869",
+      "name": "Parse classification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1328,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ASSEMBLE — allocate actuals, create JE. Human classification is\n// authoritative for every line; the model's role was proposal + routing.\n// Output includes model-vs-human agreement rate (the production trust metric).\nconst PERIOD_ACTUALS = 1000000;\nconst units = $('Parse routing').all().map(i => i.json);\nconst form = $('HITL — finance classification review').first().json;\n\nconst picks = {\n  'PLAT-100': { cls: form['PLAT-100 — citizen permit portal epic (34pt) — high confidence'], pts: 34, level: 'epic' },\n  'OPS-200':  { cls: form['OPS-200 — Q2 maintenance epic (21pt) — high confidence'], pts: 21, level: 'epic' },\n  'DATA-301': { cls: form['DATA-301 — new dashboard: permit volume analytics (13pt)'], pts: 13, level: 'ticket' },\n  'DATA-302': { cls: form['DATA-302 — sprint carryover items (3pt) — FLAGGED'], pts: 3, level: 'ticket', flagged: true },\n  'DATA-303': { cls: form['DATA-303 — new dashboard: revenue by department (5pt)'], pts: 5, level: 'ticket' }\n};\n\n// model's view, for the agreement metric\nconst modelView = {};\nfor (const u of units) {\n  if (u.classification !== 'MIXED') modelView[u.unitId] = u.classification;\n  for (const t of (u.ticketClassifications || [])) modelView[t.key] = t.classification;\n}\n\nlet capPoints = 0, expPoints = 0, agree = 0, compared = 0;\nconst reviewLog = [];\nfor (const [key, p] of Object.entries(picks)) {\n  const human = p.cls.toUpperCase();\n  if (human === 'CAPITALIZE') capPoints += p.pts; else expPoints += p.pts;\n  const model = modelView[key] || 'N/A';\n  const match = (model === human);\n  if (model !== 'UNCLASSIFIABLE' && model !== 'N/A') { compared++; if (match) agree++; }\n  reviewLog.push({ key, points: p.pts, model, human, match, flagged: !!p.flagged });\n}\n\nconst totalPoints = capPoints + expPoints;\nconst capPct = totalPoints ? capPoints / totalPoints : 0;\nconst capAmount = Math.round(PERIOD_ACTUALS * capPct);\nconst expAmount = PERIOD_ACTUALS - capAmount;\n\nreturn [{ json: {\n  journalEntry: {\n    period: '2026-07', status: 'DRAFT',\n    lines: [\n      { account: '1810 - Capitalized Software Development', debit: capAmount, credit: 0 },\n      { account: '6210 - R&D Expense', debit: expAmount, credit: 0 },\n      { account: '2100 - Salaries Payable (allocation offset)', debit: 0, credit: PERIOD_ACTUALS }\n    ]\n  },\n  allocation: {\n    periodActuals: PERIOD_ACTUALS, capStoryPoints: capPoints, expStoryPoints: expPoints,\n    capPercent: +(capPct * 100).toFixed(1),\n    reconciles: capAmount + expAmount === PERIOD_ACTUALS\n  },\n  modelAgreement: {\n    agreed: agree, compared: compared,\n    agreementRate: compared ? +((agree / compared) * 100).toFixed(1) : null,\n    note: 'Production trust metric: % of model classifications accepted unchanged'\n  },\n  reviewLog,\n  supportDocs: units.map(u => ({ unit: u.unitId, classification: u.classification, confidence: u.confidence, rationale: u.rationale, queue: u.queue }))\n}}];"
+      },
+      "id": "596d48b9-dfd8-4f1e-ae52-9d8c74b6aab0",
+      "name": "Assemble — allocate actuals, create JE",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2208,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// NETSUITE STUB — draft-JE handoff. In production: HTTP POST to the\n// NetSuite REST API (journalEntry record, approvalStatus: pending).\n// Stubbed per project brief; NetSuite's own approval workflow completes\n// the final mile. The tool never posts a final JE.\nconst je = items[0].json;\nreturn [{ json: {\n  netsuiteResponse: {\n    jeId: 'DRAFT-JE-' + Date.now(),\n    status: 'pendingApproval',\n    approvalWorkflow: 'NetSuite native',\n    received: je.journalEntry\n  },\n  auditTrail: {\n    reviewLog: je.reviewLog,\n    modelAgreementRate: je.modelAgreement.agreementRate,\n    supportDocsAttached: je.supportDocs.length\n  }\n}}];"
+      },
+      "id": "16cb2aa7-69a8-4663-8504-372a13aa05fc",
+      "name": "NetSuite draft JE (stub)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2432,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  model: 'openai/gpt-oss-20b',\n  temperature: 0,\n  response_format: { type: 'json_object' },\n  messages: [\n    { role: 'system', content: 'You are a routing agent for an accounting review dashboard. Apply the routing policy exactly. Respond ONLY with valid JSON.' },\n    { role: 'user', content: 'ROUTING POLICY: Send to BULK_APPROVE only if ALL are true: confidence >= 0.8, classification is not MIXED, and no thin-ticket flags. Otherwise send to LINE_REVIEW.\\n\\nCLASSIFICATION RECORD:\\nunit: ' + $json.unitId + '\\nclassification: ' + $json.classification + '\\nconfidence: ' + $json.confidence + '\\nthinTicketFlag: ' + $json.thinTicketFlag + '\\nrationale: ' + $json.rationale + '\\n\\nRespond as JSON: { \"queue\": \"BULK_APPROVE\"|\"LINE_REVIEW\", \"routingNote\": string (one short sentence explaining the routing) }' }\n  ]\n}) }}",
+        "options": {}
+      },
+      "id": "8af8907a-31ee-4596-9fbd-5cbc243871ba",
+      "name": "Route (Groq gpt-oss-20b)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1552,
+        144
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "944oCPccC4IdEnuE",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// PARSE ROUTING — merge the lightweight model's queue decision back onto\n// the classification record. Deterministic fallback: anything unparseable\n// routes to LINE_REVIEW (fail toward more human scrutiny, never less).\nconst records = $('Parse classification').all();\nreturn items.map((item, i) => {\n  let r;\n  try { r = JSON.parse(item.json.choices[0].message.content); }\n  catch (e) { r = { queue: 'LINE_REVIEW', routingNote: 'Routing response unparseable; defaulted to line review' }; }\n  if (r.queue !== 'BULK_APPROVE' && r.queue !== 'LINE_REVIEW') {\n    r = { queue: 'LINE_REVIEW', routingNote: 'Unknown queue value; defaulted to line review' };\n  }\n  return { json: { ...records[i].json, queue: r.queue, routingNote: r.routingNote } };\n});"
+      },
+      "id": "0407737f-ed04-4275-a148-e847a5473211",
+      "name": "Parse routing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "id": "7e6253f6-8f44-4032-bb5b-75053a558426",
+      "name": "NetSuite monthly batch (schedule)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// PROMPT REGISTRY (engineering-owned) — versioned prompt templates.\n// In production: a registry/table where prompts version independently of\n// deployment, and every version change re-runs the eval suite before release.\n// Rules (accounting's data) are injected downstream at call time — the two\n// artifacts never live together.\nconst PROMPT_VERSION = 'classify-v1.2';\nconst SYSTEM_PROMPT = 'You are an accounting classification agent. Apply the provided rules exactly. Respond ONLY with valid JSON, no prose.';\nreturn items.map(item => ({ json: { ...item.json, promptVersion: PROMPT_VERSION, systemPrompt: SYSTEM_PROMPT } }));"
+      },
+      "id": "7b636cd1-4a12-4a3d-b2e1-5f7994a7a895",
+      "name": "Prompt registry (eng-owned, versioned)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Finance review — classification queue",
+        "formDescription": "Every line requires a classification; the human pick is authoritative. High-confidence items are typically batch-confirmed in production; flagged and mixed items get individual attention. Model suggestions and rationales are in the execution data (production prefills them per line).",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "PLAT-100 — citizen permit portal epic (34pt) — high confidence",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Capitalize"
+                  },
+                  {
+                    "option": "Expense"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "OPS-200 — Q2 maintenance epic (21pt) — high confidence",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Capitalize"
+                  },
+                  {
+                    "option": "Expense"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "DATA-301 — new dashboard: permit volume analytics (13pt)",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Capitalize"
+                  },
+                  {
+                    "option": "Expense"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "DATA-302 — sprint carryover items (3pt) — FLAGGED",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Capitalize"
+                  },
+                  {
+                    "option": "Expense"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "DATA-303 — new dashboard: revenue by department (5pt)",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Capitalize"
+                  },
+                  {
+                    "option": "Expense"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "33080697-4bea-469b-9292-7ef185a946f6",
+      "name": "HITL — finance classification review",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1984,
+        144
+      ],
+      "webhookId": "3ad137d8-a16a-479d-9da2-0e764b0ca7fc"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Demo trigger (manual)": {
+      "main": [
+        [
+          {
+            "node": "Jira export (mock)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jira export (mock)": {
+      "main": [
+        [
+          {
+            "node": "Gather — join epics to children",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify (Groq gpt-oss-120b)": {
+      "main": [
+        [
+          {
+            "node": "Parse classification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse classification": {
+      "main": [
+        [
+          {
+            "node": "Route (Groq gpt-oss-20b)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assemble — allocate actuals, create JE": {
+      "main": [
+        [
+          {
+            "node": "NetSuite draft JE (stub)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route (Groq gpt-oss-20b)": {
+      "main": [
+        [
+          {
+            "node": "Parse routing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse routing": {
+      "main": [
+        [
+          {
+            "node": "HITL — finance classification review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NetSuite monthly batch (schedule)": {
+      "main": [
+        [
+          {
+            "node": "Jira export (mock)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rules table (acct DB stub)": {
+      "main": [
+        [
+          {
+            "node": "Prompt registry (eng-owned, versioned)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prompt registry (eng-owned, versioned)": {
+      "main": [
+        [
+          {
+            "node": "Classify (Groq gpt-oss-120b)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HITL — finance classification review": {
+      "main": [
+        [
+          {
+            "node": "Assemble — allocate actuals, create JE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gather — join epics to children": {
+      "main": [
+        [
+          {
+            "node": "Rules table (acct DB stub)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "8aa89d31-59a8-42d1-a383-2b493bbf1dae",
+  "meta": {
+    "instanceId": "1642632a737d01f46c455b9d99ae87867ed8c132481d6a817a55757e25ae347e"
+  },
+  "nodeGroups": [],
+  "id": "O3cNrN2hVmOHc6BO",
+  "tags": []
+}
