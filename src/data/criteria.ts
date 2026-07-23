@@ -27,7 +27,7 @@ export const riskCriteria: RatingCriteriaRow[] = [
   {
     rating: "Medium",
     definition: "Confidential internal data (e.g., Salesforce pipelines, Jira roadmaps, or draft financial entries).",
-    detail: "Potential budget tracking or audit impacts. Managed by keeping a Human-in-the-Loop checkpoint before any data is utilized or entered into downstream systems of record.",
+    detail: "Potential budget tracking or audit impacts. Managed by keeping a Human-in-the-Loop checkpoint before any data is entered into downstream systems of record.",
   },
   {
     rating: "High",

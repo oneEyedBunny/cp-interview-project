@@ -30,6 +30,7 @@ export function ArchitectureCard({ idea }: ArchitectureCardProps) {
       </button>
       <Expander in={expanded}>
         <div id={panelId} className={styles.details}>
+          {phase2.summary && <p className={styles.summary}>{phase2.summary}</p>}
           {phase2.diagramSrc ? (
             <DiagramImage src={phase2.diagramSrc} alt={`${idea.title} architecture diagram`} />
           ) : (
@@ -39,13 +40,13 @@ export function ArchitectureCard({ idea }: ArchitectureCardProps) {
             phase2.sections.map((section) => (
               <div key={section.heading} className={styles.section}>
                 <h4 className={styles.sectionHeading}>{section.heading}</h4>
-                <div className={styles.sectionList}>
+                <ul className={styles.sectionList}>
                   {section.items.map((item, i) => (
-                    <p key={i} className={styles.sectionItemText}>
+                    <li key={i} className={styles.sectionItemText}>
                       {item}
-                    </p>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             ))
           ) : (

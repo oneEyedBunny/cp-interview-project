@@ -20,7 +20,7 @@ export const impactCalcRows: ImpactCalcRow[] = [
       },
       {
         label: "AI-assisted hours (0.5/cycle)",
-        text: "Counsel reviews the agent's flagged mismatches and proposed resolutions rather than reading both documents end to end. Kept conservative; a lawyer should stay skeptical of automated flags, and review not just auto accept .",
+        text: "Counsel reviews the agent's flagged mismatches and proposed resolutions rather than reading both documents end to end. Kept conservative; a lawyer should stay skeptical of automated flags, and review rather than auto accept.",
       },
     ],
   },
@@ -121,8 +121,8 @@ export const impactCalcRows: ImpactCalcRow[] = [
 export const globalAssumptions: string[] = [
   "CivicPlus scale: ~$100M-$150M annual revenue and ~1,000 employees", 
   "Largest employee groups: Finance & Operations (~46.5%), Engineering (~29.3%), Sales & Marketing (~24.2%).",
-  "Growth: 25–30% year-over-year revenue growth, per Cole. Frequencies (contract volume, document checks) are assumed to scale with it; hours returned in future years would exceed above figured due to growth.",
+  "Growth: 25–30% year-over-year revenue growth, per the hiring team. Frequencies (contract volume, document checks) are assumed to scale with it; hours returned in future years would exceed the above figures due to growth.",
   "Close cadence: 12 monthly close cycles per year; forecasts revised monthly.",
-   "Assuming you use Enterprise systems like NetSuite, SalesForce, ADP, DocuSign, etc",
+   "Assuming you use Enterprise systems like NetSuite, Salesforce, ADP, DocuSign, etc",
   "Estimates from public sources: Revelio Labs, PitchBook, Latka."
 ];

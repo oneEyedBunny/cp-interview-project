@@ -40,7 +40,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// RULES TABLE (accounting-owned) — in production this is read from the\n// workflow database at runtime, edited by accounting, never by engineering.\n// The agent APPLIES policy; it does not own it.\nconst rules = `CLASSIFICATION RULES (owned by Accounting, v1.3):\\n1. CAPITALIZE: work creating NEW features, products, or capabilities that did not previously exist (application development stage).\\n2. EXPENSE: bug fixes, maintenance, dependency upgrades, performance fixes to EXISTING functionality, refactoring without new capability.\\n3. MIXED epics: classify each child ticket separately using rules 1-2.\\n4. If the work description is too thin to classify confidently, flag as UNCLASSIFIABLE rather than guessing.`;\nreturn items.map(item => ({ json: { ...item.json, rules } }));"
+        "jsCode": "// RULES TABLE (accounting-owned) — in production this is read from the\n// workflow db at runtime, edited by accounting, never by engineering.\n// The agent APPLIES policy; it does not own it.\nconst rules = `CLASSIFICATION RULES (owned by Accounting, v1.3):\\n1. CAPITALIZE: work creating NEW features, products, or capabilities that did not previously exist (application development stage).\\n2. EXPENSE: bug fixes, maintenance, dependency upgrades, performance fixes to EXISTING functionality, refactoring without new capability.\\n3. MIXED epics: classify each child ticket separately using rules 1-2.\\n4. If the work description is too thin to classify confidently, flag as UNCLASSIFIABLE rather than guessing.`;\nreturn items.map(item => ({ json: { ...item.json, rules } }));"
       },
       "id": "a0a7aa58-340b-420d-9686-4c6c647b7bef",
       "name": "Rules table (acct DB stub)",

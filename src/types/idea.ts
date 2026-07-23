@@ -12,6 +12,7 @@ export interface Phase2Section {
 
 export interface Phase2Architecture {
   diagramSrc?: string;
+  summary?: string;
   sections?: Phase2Section[];
 }
 
@@ -51,5 +52,4 @@ export interface ImpactCalcRow {
 export interface N8nContent {
   screenshotSrc?: string;
   jsonHref?: string;
-  summary?: string;
 }
