@@ -20,32 +20,28 @@ export function RatingTable({
     <div className={styles.wrap}>
       <h3 className={styles.title}>{title}</h3>
       {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-      {rows.length === 0 ? (
-        <p className={styles.empty}>Criteria coming soon.</p>
-      ) : (
-        <div className={styles.tableScroll}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>{ratingLabel}</th>
-                <th>{definitionLabel}</th>
-                <th>{detailLabel}</th>
+      <div className={styles.tableScroll}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th>{ratingLabel}</th>
+              <th>{definitionLabel}</th>
+              <th>{detailLabel}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.rating}>
+                <td>
+                  <RiskEffortBadge value={row.rating} />
+                </td>
+                <td>{row.definition}</td>
+                <td>{row.detail}</td>
               </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.rating}>
-                  <td>
-                    <RiskEffortBadge value={row.rating} />
-                  </td>
-                  <td>{row.definition}</td>
-                  <td>{row.detail}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

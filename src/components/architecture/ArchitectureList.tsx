@@ -10,18 +10,6 @@ function hasArchitecture(idea: Idea): idea is Idea & { phase2: Phase2Architectur
 export function ArchitectureList() {
   const withArchitecture = ideas.filter(hasArchitecture);
 
-  if (withArchitecture.length === 0) {
-    return (
-      <div className={styles.empty}>
-        <p>Solution architectures coming soon.</p>
-        <p className={styles.note}>
-          Two of the five Phase 1 ideas will get a full architecture deep-dive here — data
-          sources, orchestration, human-in-the-loop checkpoints, and downstream systems.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div className={styles.list}>
       {withArchitecture.map((idea) => (

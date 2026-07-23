@@ -35,12 +35,13 @@ sound overall structure.
 ## Design system
 
 Targeting the visual register of modern developer-facing SaaS (Linear, Vercel, Stripe,
-GitHub): minimal, whitespace-heavy, thin borders over shadows, color used sparingly.
+GitHub): minimal, whitespace-heavy, thin borders over shadows, color used sparingly. The
+site ships one theme — a dark palette, no light mode or toggle.
 
-- **Color:** primary blue `#2563EB`, indigo `#4338CA`, sky accent `#38BDF8`, on a neutral
-  `#FAFBFF` background with `#FFFFFF` surfaces — roughly 75% neutral, 15% typographic gray,
-  and the remaining ~10% split across primary/indigo/accent, reserved for emphasis rather
-  than general chrome.
+- **Color:** primary blue `#2563EB`, secondary indigo `#4F46E5`, accent cyan `#06B6D4`, on a
+  `#0F172A` background with `#1E293B` surfaces and `#334155` borders — mostly neutral, with
+  primary/indigo/cyan reserved for emphasis (links, active states, stat chips) rather than
+  general chrome.
 - **Status colors:** a standard red/orange/green scale, used only on Effort/Risk indicators,
   styled as soft-tint pills rather than solid fills.
 - **Type:** Inter for UI text (Bold for hero, SemiBold for headings/buttons, Regular for
@@ -56,13 +57,18 @@ Each component has one job, composed rather than duplicated:
   on idea cards and in the Evaluation Metrics tables.
 - `RatingTable` — one generic table shape, reused for both the Effort and Risk criteria.
 - `TabPanel` / `TabNav` — a small tab system with URL-hash sync, so navigation state isn't
-  duplicated per tab.
-- `MermaidDiagram` — a thin, isolated wrapper around the Mermaid renderer, reused for every
-  Phase 2 architecture diagram.
+  duplicated per tab. `TabsContext` also carries a cross-tab deep link — clicking "Calculation
+  Details" on an idea card jumps to Evaluation Metrics with that idea's row already expanded
+  and scrolled into view.
+- `Expander` — a single shared expand/collapse animation (built on
+  `react-transition-group`), reused by idea cards, Phase 2 architecture cards, and each Impact
+  Calculation table row's assumptions panel.
+- `DiagramImage` — renders each Phase 2 architecture diagram as a static SVG asset.
+- `ImpactCalcTable` — the Impact Hypothesis calculation grid, with a per-row expandable
+  assumptions breakdown and a Global Assumptions section shared across all five ideas.
 
-## Staged rollout
+## Content status
 
-The build ships in two stages. Stage A (this pass) is full scaffolding, architecture, and
-UI — structural headers only (titles, ranks, departments), with clear "in progress" states
-anywhere real content will eventually go. Stage B, once the underlying analysis is finalized,
-fills in the actual written content as its own follow-up commits.
+All five Phase 1 ideas, both Phase 2 architecture deep-dives, the Phase 3 n8n mock, and the
+Evaluation Metrics criteria/calculations are fully written — there's no placeholder or
+"coming soon" content left in the data or the components that render it.

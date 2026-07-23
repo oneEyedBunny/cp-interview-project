@@ -11,9 +11,9 @@ export interface Phase2Section {
 }
 
 export interface Phase2Architecture {
-  diagramSrc?: string;
-  summary?: string;
-  sections?: Phase2Section[];
+  diagramSrc: string;
+  summary: string;
+  sections: Phase2Section[];
 }
 
 export interface Idea {
@@ -21,14 +21,14 @@ export interface Idea {
   rank: number;
   title: string;
   function: string;
-  process?: string;
-  whereAIFits?: string;
-  impactStat?: string;
-  impactHypothesis?: string;
-  effort?: RatingLevel;
-  effortDescription?: string;
-  risk?: RatingLevel;
-  riskDescription?: string;
+  process: string;
+  whereAIFits: string;
+  impactStat: string;
+  impactHypothesis: string;
+  effort: RatingLevel;
+  effortDescription: string;
+  risk: RatingLevel;
+  riskDescription: string;
   phase2?: Phase2Architecture;
 }
 
@@ -46,10 +46,10 @@ export interface ImpactCalcRow {
   currentHoursPerCycle: number;
   aiAssistedHoursPerCycle: number;
   annualHoursReturned: string;
-  assumptions?: LabeledPoint[];
+  assumptions: LabeledPoint[];
 }
 
 export interface N8nContent {
-  screenshotSrc?: string;
-  jsonHref?: string;
+  screenshotSrc: string;
+  jsonHref: string;
 }

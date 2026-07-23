@@ -7,7 +7,7 @@
 
 Prepared for the CivicPlus hiring team for the **Embedded AI Engineer (G&A)** role.
 
-Built as an interactive site instead of a static document, because exploring ideas is more fun that way.
+Built as an interactive site instead of a static document, because exploring ideas is more fun that way. 🎢
 
 🔗 **Live site:** [cp-interview-project.vercel.app](https://cp-interview-project.vercel.app/)
 🔗 **LinkedIn:** [linkedin.com/in/allyson-short](https://www.linkedin.com/in/allyson-short/)
@@ -28,7 +28,7 @@ An interactive walkthrough of the 3-phase take-home brief:
   Hypothesis calculation, kept together since they're the lens the other
   three phases are read through.
 
-See [`docs/build-plan.md`](docs/build-plan.md) for the full design and
+See [`docs/build-plan.md`](docs/build-plan.md) for the design and
 architecture writeup.
 
 ## Stack

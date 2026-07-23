@@ -23,9 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Internal planning doc — raw working notes, not for the public repo
-docs/build-plan-sausageMaking.md
-
 # Local Claude Code permission overrides — machine-specific, not for the repo
 .claude/settings.local.json
 

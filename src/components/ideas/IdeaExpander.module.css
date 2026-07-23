@@ -60,13 +60,6 @@
   margin: 0;
 }
 
-.placeholder {
-  font-size: 14.5px;
-  color: var(--color-text-muted);
-  font-style: italic;
-  margin: 0;
-}
-
 .calcLink {
   align-self: flex-start;
   appearance: none;

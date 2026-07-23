@@ -30,28 +30,20 @@ export function ArchitectureCard({ idea }: ArchitectureCardProps) {
       </button>
       <Expander in={expanded}>
         <div id={panelId} className={styles.details}>
-          {phase2.summary && <p className={styles.summary}>{phase2.summary}</p>}
-          {phase2.diagramSrc ? (
-            <DiagramImage src={phase2.diagramSrc} alt={`${idea.title} architecture diagram`} />
-          ) : (
-            <p className={styles.placeholder}>Diagram coming soon.</p>
-          )}
-          {phase2.sections && phase2.sections.length > 0 ? (
-            phase2.sections.map((section) => (
-              <div key={section.heading} className={styles.section}>
-                <h4 className={styles.sectionHeading}>{section.heading}</h4>
-                <ul className={styles.sectionList}>
-                  {section.items.map((item, i) => (
-                    <li key={i} className={styles.sectionItemText}>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          ) : (
-            <p className={styles.placeholder}>Architecture write-up coming soon.</p>
-          )}
+          <p className={styles.summary}>{phase2.summary}</p>
+          <DiagramImage src={phase2.diagramSrc} alt={`${idea.title} architecture diagram`} />
+          {phase2.sections.map((section) => (
+            <div key={section.heading} className={styles.section}>
+              <h4 className={styles.sectionHeading}>{section.heading}</h4>
+              <ul className={styles.sectionList}>
+                {section.items.map((item, i) => (
+                  <li key={i} className={styles.sectionItemText}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </Expander>
     </article>

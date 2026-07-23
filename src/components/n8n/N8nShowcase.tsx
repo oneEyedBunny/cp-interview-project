@@ -13,18 +13,10 @@ export function N8nShowcase() {
         <span className={styles.rank}>#{linkedIdea.rank}</span>
         {linkedIdea.title}
       </h3>
-      {screenshotSrc ? (
-        <img className={styles.screenshot} src={screenshotSrc} alt="n8n workflow screenshot" />
-      ) : (
-        <p className={styles.placeholder}>Screenshot coming soon.</p>
-      )}
-      {jsonHref ? (
-        <a className={styles.link} href={jsonHref} download="cap-expense-workflow.json">
-          Download n8n Workflow (JSON)
-        </a>
-      ) : (
-        <p className={styles.placeholder}>Download link coming soon.</p>
-      )}
+      <img className={styles.screenshot} src={screenshotSrc} alt="n8n workflow screenshot" />
+      <a className={styles.link} href={jsonHref} download="cap-expense-workflow.json">
+        Download n8n Workflow (JSON)
+      </a>
     </div>
   );
 }

@@ -26,13 +26,6 @@
   color: var(--color-text-muted);
 }
 
-.placeholder {
-  font-size: 14.5px;
-  color: var(--color-text-muted);
-  font-style: italic;
-  margin: 0;
-}
-
 .screenshot {
   width: 100%;
   height: auto;
@@ -47,7 +40,7 @@
   gap: 6px;
   font-size: 14px;
   font-weight: var(--font-weight-semibold);
-  color: var(--color-accent-cyan);
+  color: var(--color-primary);
   background: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);

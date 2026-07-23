@@ -19,7 +19,7 @@ export function IdeaExpander({ idea, panelId }: IdeaExpanderProps) {
         label="Impact Hypothesis"
         value={idea.impactHypothesis}
         stat={idea.impactStat}
-        onCalcLinkClick={idea.impactHypothesis ? () => goToImpactRow(idea.id) : undefined}
+        onCalcLinkClick={() => goToImpactRow(idea.id)}
       />
       <RatingField label="Effort" value={idea.effort} description={idea.effortDescription} />
       <RatingField label="Risk" value={idea.risk} description={idea.riskDescription} />
@@ -34,19 +34,10 @@ function Field({
   onCalcLinkClick,
 }: {
   label: string;
-  value?: string | RatingLevel;
+  value: string;
   stat?: string;
   onCalcLinkClick?: () => void;
 }) {
-  if (!value) {
-    return (
-      <div className={styles.field}>
-        <h4 className={styles.fieldLabel}>{label}</h4>
-        <p className={styles.placeholder}>Content coming soon.</p>
-      </div>
-    );
-  }
-
   return (
     <div className={styles.field}>
       {stat ? (
@@ -83,16 +74,14 @@ function Field({
   );
 }
 
-function RatingField({ label, value, description }: { label: string; value?: RatingLevel; description?: string }) {
+function RatingField({ label, value, description }: { label: string; value: RatingLevel; description: string }) {
   return (
     <div className={styles.field}>
       <div className={styles.ratingHeader}>
         <h4 className={styles.fieldLabel}>{label}</h4>
-        {value && <RiskEffortBadge value={value} />}
+        <RiskEffortBadge value={value} />
       </div>
-      <p className={description ? styles.fieldText : styles.placeholder}>
-        {description ?? "Content coming soon."}
-      </p>
+      <p className={styles.fieldText}>{description}</p>
     </div>
   );
 }

@@ -84,10 +84,3 @@
   color: var(--color-text-body);
   line-height: 1.6;
 }
-
-.placeholder {
-  font-size: 14px;
-  color: var(--color-text-muted);
-  font-style: italic;
-  margin: 0;
-}
